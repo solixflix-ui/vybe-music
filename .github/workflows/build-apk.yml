@@ -36,7 +36,7 @@ jobs:
           node - <<'NODE'
           const fs = require('fs');
           const html = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
-          const blocks = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          const blocks = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
           blocks.forEach((match, i) => fs.writeFileSync('/tmp/vybe-inline-' + i + '.js', match[1]));
           NODE
           for file in /tmp/vybe-inline-*.js; do node --check "$file"; done
