@@ -36,20 +36,77 @@ body{background:radial-gradient(ellipse at 50% -18%,#24101b 0,transparent 42%),v
 .queue-item div{flex:1;min-width:0}.queue-item b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .queue-item small{font-size:10px;color:var(--muted)}
 @media(min-width:560px){.app{padding-left:26px;padding-right:26px}.feature{height:255px}.moods{grid-template-columns:repeat(4,1fr)}}
-.panel-card input.search{display:block;padding:12px 14px;border-radius:12px;background:#0d0f16;border:1px solid #ffffff18;color:white;box-shadow:none}.panel-card input.search:focus{border-color:#ff5274;outline:none}</style></head><body>
+.panel-card input.search{display:block;padding:12px 14px;border-radius:12px;background:#0d0f16;border:1px solid #ffffff18;color:white;box-shadow:none}.panel-card input.search:focus{border-color:#ff5274;outline:none}
+/* Echo-inspired VYBE redesign */
+.echo-top{height:88px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.echo-brand{font-size:27px;font-weight:950;letter-spacing:-1.2px}.echo-brand span{font-size:10px;letter-spacing:2px;color:#ff6682;vertical-align:middle;margin-left:4px}
+.echo-actions{display:flex;align-items:center;gap:9px}.echo-actions button{width:35px;height:35px;background:transparent;color:#c5c7d0;font-size:21px;border-radius:50%}.echo-actions .echo-settings{border:2px solid var(--accent);color:#fff;width:42px;height:42px;font-size:20px}
+.echo-search{margin:4px 0 18px;border-radius:28px;padding:12px 16px}.echo-search span{font-size:12px;color:#7e8290}
+.mood-strip{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px;margin:0 -2px 19px}.mood-strip::-webkit-scrollbar{display:none}
+.mood-chip{flex:none;background:#20222b;border:1px solid #ffffff08;border-radius:24px;padding:11px 19px;font-weight:650;font-size:13px;color:#d8d9df}.mood-chip:first-child{padding:10px 14px;font-size:17px}
+.featured-section{margin-top:15px}.feature-deck{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:5px}.feature-deck::-webkit-scrollbar{display:none}
+.feature-tile{height:360px;flex:none;width:78%;max-width:430px;border-radius:27px;overflow:hidden;position:relative;text-align:left;padding:0 20px 20px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;background:#222;box-shadow:0 15px 30px #0008}
+.feature-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.78)}.feature-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0001 15%,#0002 40%,#08090df0 100%)}
+.feature-tile>*:not(img){position:relative;z-index:1}.feature-tile .feature-kicker{font-size:10px;letter-spacing:2px;font-weight:900;color:#ffc3cf;margin-bottom:9px}.feature-tile strong{font-size:38px;line-height:.98;letter-spacing:-1.4px}.feature-tile small{font-size:12px;color:#dedee3;margin-top:10px}.feature-tile i{position:absolute;right:18px;bottom:19px;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:var(--accent);font-style:normal;padding-left:3px}
+.feature-side{width:46%;max-width:230px}.feature-side strong{font-size:30px}
+.hits-section{margin-top:28px}.hits-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.hits-heading small{font-size:9px;letter-spacing:1.2px;color:#b9bbc4;font-weight:800}.hits-heading h2{font-size:24px;margin:4px 0 0;letter-spacing:-.7px}.hits-heading button{background:#252832;border-radius:50%;width:34px;height:34px;font-size:24px}
+.album-row{gap:12px}.album{width:132px}.album img{width:132px;height:155px;border-radius:14px}.album b{font-size:12px}
+.bottom{padding:8px 15px calc(8px + env(safe-area-inset-bottom));background:#17181fee;border:1px solid #ffffff12;border-radius:28px 28px 0 0;box-shadow:0 -8px 30px #0008}
+.nav{max-width:600px;background:#292b34;border:1px solid #ffffff0d;border-radius:32px;padding:7px 4px}.nav button{font-size:10px;min-width:48px;color:#a9abb4}.nav button.active{background:#484b56;color:#fff;border-radius:24px;padding:7px 13px}.nav em{font-size:19px;margin-bottom:1px}
+.mini{background:#292b34;border:1px solid #ffffff12;border-radius:28px;padding:7px 10px;margin-bottom:8px}.mini img{width:42px;height:42px;border-radius:50%;border:2px solid #777}.mini button{font-size:20px}
+.player-screen{padding-top:10px}.now-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}.now-top>div{text-align:center;display:grid;gap:3px}.now-top small{font-size:9px;letter-spacing:2px;color:#f4a2b4}.now-top b{font-size:12px;letter-spacing:1px}.now-top .back{background:#25202a;border:1px solid #ffffff1c}
+.liquid-player{position:relative;overflow:hidden;border-radius:38px;padding:25px 20px 18px;background:radial-gradient(ellipse at 50% 35%,#9d173a 0,#4d0b21 47%,#180910 100%);border:1px solid #ff8ba344;box-shadow:inset 0 2px 12px #ffc0d355,inset 0 -12px 30px #0009,0 18px 40px #0009}
+.liquid-player:before{content:"";position:absolute;inset:8px;border-radius:32px;border:2px solid #ff9eb64a;box-shadow:inset 0 0 22px #ff789044,0 0 18px #ff315f33;pointer-events:none}
+.liquid-glow{position:absolute;width:250px;height:180px;border-radius:50%;background:#ff4b7733;filter:blur(45px);top:15px;left:calc(50% - 125px)}
+.now-art-wrap{position:relative;width:min(64vw,270px);aspect-ratio:1;margin:0 auto 20px;padding:8px;border-radius:26px;background:linear-gradient(145deg,#ffb5c6,#7b1936 35%,#230b16 70%,#ff7c9c);box-shadow:0 13px 35px #000a,0 0 25px #ff5b843b}
+.now-cover{width:100%;height:100%;aspect-ratio:1;object-fit:cover;margin:0;border-radius:20px;box-shadow:none}
+.now-meta{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 18px}.now-title{text-align:left;font-size:22px}.now-artist{text-align:left;color:#f1b9c5;font-size:13px}.now-more{background:#ffffff16;border-radius:50%;width:38px;height:38px}
+.now-progress{display:flex;align-items:center;gap:10px;color:#f7bdca;font-size:14px}.progress-track{height:4px;background:#ffffff4a;border-radius:8px;flex:1;overflow:hidden}.progress-track i{display:block;width:14%;height:100%;background:#fff;border-radius:8px}
+.player-controls{position:relative;margin:20px 0 15px;gap:34px}.player-controls>button:not(.bigplay){background:transparent;font-size:19px;color:#ffe7ed}.bigplay{width:64px;height:64px;background:linear-gradient(145deg,#fff,#f4dce2);color:#7b1833;box-shadow:0 7px 25px #0008;font-size:22px}
+.now-tools{display:flex;justify-content:space-around;gap:8px}.now-tools button{background:#ffffff17;border:1px solid #ffffff17;border-radius:20px;padding:8px 11px;font-size:10px;color:#ffe8ed}
+.player-extra{padding:4px 3px}.player-extra .yt-wrap{margin-top:18px}
+@media(min-width:560px){.feature-tile{height:400px}.feature-side{height:400px}}
+</style></head><body>
 <div id="intro"><div class="intro-inner"><div class="intro-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M38 8v34.5a10 10 0 1 1-6-9.2V17l22-5v25.5a10 10 0 1 1-6-9.2V8l-10 2z" fill="white"/></svg></div><div class="intro-word">VYBE</div><div class="intro-tag">FEEL EVERY BEAT</div></div></div>
 <div class="app">
 <header class="top"><div><div class="brand">VYBE<i>.</i></div><div class="sub">Music for every mood</div></div><div class="avatar">V</div></header>
 <main id="home" class="page active">
-<div class="greet">GOOD EVENING</div><h1 class="headline">Find your <span>sound.</span></h1>
-<label class="search">⌕ <input id="search" placeholder="Search songs, artists, moods..." oninput="filterSongs(this.value)"></label>
-<div class="feature"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1000&q=85" alt="Live music"><div class="feature-copy"><div class="eyebrow">VYBE PLAYLIST</div><h2>Music that moves you.</h2><p>Discover tracks for your everyday moments.</p><button class="primary" onclick="playSong(0)">▶ &nbsp; PLAY MIX</button></div></div>
-<section class="section" id="spotify-section"><div class="section-head"><h2>Spotify Connect</h2><button onclick="setSpotifyMode(!spotifyMode)" id="spotify-mode-label">OFF</button></div><div class="lyrics"><strong>Connect to Spotify</strong><br>Open Spotify and control playback there. Spotify playback stays separate from VYBE videos and ads.<div style="display:flex;gap:10px;margin-top:14px"><button class="primary" onclick="connectSpotify()">♫ &nbsp; OPEN SPOTIFY</button><button class="play" onclick="setSpotifyMode(!spotifyMode)" aria-label="Toggle Spotify mode">⏻</button></div><div id="spotify-status" style="font-size:11px;color:var(--muted);margin-top:10px">Spotify app connection is not active.</div></div></section>
-<section class="section"><div class="section-head"><h2>Browse by mood</h2></div><div class="moods"><button class="mood m1" onclick="moodFilter('chill')">☾ &nbsp; Chill</button><button class="mood m2" onclick="moodFilter('pop')">♫ &nbsp; Pop Hits</button><button class="mood m3" onclick="moodFilter('indie')">✦ &nbsp; Indie</button><button class="mood m4" onclick="moodFilter('lofi')">☁ &nbsp; Lo-fi</button></div></section>
+<div class="echo-top">
+  <div><div class="echo-brand">VYBE<span> MUSIC</span></div><div class="sub">Your sound. Your world.</div></div>
+  <div class="echo-actions">
+    <button aria-label="Recently played" onclick="showPage('library')">◴</button>
+    <button aria-label="Trending" onclick="showPage('browse')">↗</button>
+    <button aria-label="Your library" onclick="showPage('library')">♧</button>
+    <button class="echo-settings" aria-label="Settings" onclick="showPage('settings-page')">⚙</button>
+  </div>
+</div>
+<label class="search echo-search">⌕ <input id="search" placeholder="Search songs, artists, albums..." oninput="filterSongs(this.value)"><span>⌘</span></label>
+<div class="mood-strip">
+  <button class="mood-chip" onclick="moodFilter('all')">✣</button>
+  <button class="mood-chip" onclick="moodFilter('chill')">Sleep</button>
+  <button class="mood-chip" onclick="moodFilter('relax')">Relax</button>
+  <button class="mood-chip" onclick="moodFilter('pop')">Feel good</button>
+  <button class="mood-chip" onclick="moodFilter('sad')">Sad</button>
+  <button class="mood-chip" onclick="moodFilter('indie')">Indie</button>
+</div>
+<section class="section featured-section">
+  <div class="section-head"><h2>Made for your vibe</h2><button onclick="showPage('browse')">SEE ALL</button></div>
+  <div class="feature-deck">
+    <button class="feature-tile feature-main" onclick="playSong(0)">
+      <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=900&q=88" alt="Live music concert">
+      <span class="feature-kicker">VYBE EXCLUSIVE MIX</span><strong>Feel the<br>moment.</strong><small>Handpicked tracks for you</small><i>▶</i>
+    </button>
+    <button class="feature-tile feature-side" onclick="playSong(3)">
+      <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=700&q=85" alt="Artist performing">
+      <span class="feature-kicker">FRESH PICKS</span><strong>New<br>sounds</strong><i>▶</i>
+    </button>
+  </div>
+</section>
+<section class="section hits-section"><div class="hits-heading"><div><small>MUSIC THAT'S HOT AND HAPPENING!</small><h2>India’s biggest hits</h2></div><button onclick="showPage('browse')">›</button></div><div class="album-row" id="albums"></div></section>
 <section class="section"><div class="section-head"><h2>Trending now</h2><button onclick="showPage('browse')">SEE ALL</button></div><div id="trending" class="songs"></div></section>
 <div class="ad-slot" id="ad-top">ADVERTISEMENT SLOT<span>Ad network placement area</span></div>
-<section class="section"><div class="section-head"><h2>Made for you</h2><button onclick="showPage('browse')">MORE</button></div><div class="album-row" id="albums"></div></section>
-<section class="section"><div class="section-head"><h2>Recently played</h2></div><div id="recent" class="songs"><div class="empty">Your recently played songs will appear here.</div></div></section>
+<section class="section"><div class="section-head"><h2>Recently played</h2><button onclick="showPage('library')">HISTORY</button></div><div id="recent" class="songs"><div class="empty">Your recently played songs will appear here.</div></div></section>
+<section class="section" id="spotify-section" style="display:none"><div class="section-head"><h2>Spotify Connect</h2><button onclick="setSpotifyMode(!spotifyMode)" id="spotify-mode-label">OFF</button></div><div class="lyrics"><strong>Connect to Spotify</strong><br>Open Spotify and control playback there.<div style="display:flex;gap:10px;margin-top:14px"><button class="primary" onclick="connectSpotify()">♫ &nbsp; OPEN SPOTIFY</button><button class="play" onclick="setSpotifyMode(!spotifyMode)">⏻</button></div><div id="spotify-status">Spotify app connection is not active.</div></div></section>
 </main>
 <main id="browse" class="page"><div class="greet">EXPLORE YOUR SOUND</div><h1 class="headline">All <span>music.</span></h1><label class="search">⌕ <input placeholder="Search this collection..." oninput="filterSongs(this.value)"></label><div id="all-songs" class="songs"></div></main>
 <main id="library" class="page"><div class="greet">YOUR COLLECTION</div><h1 class="headline">Your <span>library.</span></h1><div class="action-grid"><button class="action-tile" onclick="showLibraryTab('liked')">♥ <b>Liked songs</b><small>Your favourites</small></button><button class="action-tile" onclick="showLibraryTab('recent')">◷ <b>Recently played</b><small>Pick up where you left off</small></button><button class="action-tile" onclick="showLibraryTab('playlists')">▤ <b>Playlists</b><small>Your personal mixes</small></button><button class="action-tile" onclick="showLibraryTab('downloads')">↓ <b>Downloads</b><small>Offline collection</small></button></div><div id="library-songs" class="songs section"></div><div id="vybe-playlists" class="section"></div></main>
@@ -59,8 +116,20 @@ body{background:radial-gradient(ellipse at 50% -18%,#24101b 0,transparent 42%),v
 <div class="panel-card"><h3>Chromecast / Google Cast</h3><div class="lyrics">Cast supported audio streams to Chromecast, Google TV and Cast-enabled speakers. Connect your phone and receiver to the same Wi-Fi.</div><button class="primary" onclick="showCastDevices()">⌁ Choose Cast device</button><div id="cast-status" class="lyrics" style="margin-top:10px">Cast device not connected</div></div>
 <div class="panel-card"><h3>Jellyfin server</h3><input id="jf-url" class="search" style="width:100%;margin:8px 0" placeholder="https://your-jellyfin-server"><input id="jf-user" class="search" style="width:100%;margin:8px 0" placeholder="Username"><input id="jf-pass" type="password" class="search" style="width:100%;margin:8px 0" placeholder="Password"><button class="primary" onclick="connectJellyfin()">Connect Jellyfin</button><div id="jf-status" class="lyrics" style="margin-top:10px">Not connected</div><input id="jf-search-input" class="search" style="width:100%;margin:10px 0" placeholder="Search your Jellyfin music"><button class="pill-btn" onclick="searchJellyfin()">Search library</button><div id="jf-results"></div></div>
 <div class="panel-card"><h3>Navidrome / Subsonic server</h3><input id="nd-url" class="search" style="width:100%;margin:8px 0" placeholder="https://your-navidrome-server"><input id="nd-key" class="search" style="width:100%;margin:8px 0" placeholder="Navidrome API key"><button class="primary" onclick="connectNavidrome()">Connect Navidrome</button><div id="nd-status" class="lyrics" style="margin-top:10px">Not connected</div><input id="nd-search-input" class="search" style="width:100%;margin:10px 0" placeholder="Search your Navidrome music"><button class="pill-btn" onclick="searchNavidrome()">Search library</button><div id="nd-results"></div></div><div class="panel-card"><h3 style="margin:0 0 5px">Your app</h3><div class="setting-row"><div>VYBE Music<small>Feel every beat</small></div><span>v1.3+</span></div><button class="pill-btn" onclick="exportVYBEData()">Export library backup</button></div></main>
-<main id="player-screen" class="player-screen"><button class="back" onclick="showPage('home')">‹</button><img id="now-cover" class="now-cover" src="" alt="Album cover"><div id="now-title" class="now-title">Choose a song</div><div id="now-artist" class="now-artist">VYBE Music</div><div style="display:flex;justify-content:space-between;align-items:center;margin:12px 4px"><button class="pill-btn" onclick="toggleShuffle()" id="player-shuffle">⇄ Shuffle</button><button class="pill-btn" onclick="toggleFavorite()" id="like-current">♡ Like</button><button class="pill-btn" onclick="queueCurrent()">＋ Queue</button><button class="pill-btn" onclick="toggleRepeat()" id="player-repeat">↻ Repeat</button></div><div class="player-controls"><button onclick="prevSong()">⏮</button><button id="toggle" class="bigplay" onclick="togglePlay()">▶</button><button onclick="nextSong()">⏭</button></div><div id="yt-wrap" class="yt-wrap"><div class="empty">Tap play to load the music video.</div></div><section class="section"><div class="section-head"><h2>Lyrics</h2></div><div class="lyrics"><strong>YouTube captions / lyrics</strong><br>Tap the <b>CC</b> button inside the video to turn on captions when the uploader provides them. Choose Hindi or another available language from YouTube settings. Captions are supplied by YouTube, so availability depends on each video.</div></section><div class="ad-slot">ADVERTISEMENT SLOT<span>Non-intrusive player ad placement</span></div></main>
+<main id="player-screen" class="player-screen">
+<div class="now-top"><button class="back" onclick="showPage('home')">⌄</button><div><small>NOW PLAYING</small><b>VYBE MUSIC</b></div><button class="back" onclick="toggleFavorite()">♡</button></div>
+<div class="liquid-player">
+  <div class="liquid-glow"></div>
+  <div class="now-art-wrap"><img id="now-cover" class="now-cover" src="" alt="Album cover"></div>
+  <div class="now-meta"><div><div id="now-title" class="now-title">Choose a song</div><div id="now-artist" class="now-artist">VYBE Music</div></div><button class="now-more" onclick="queueCurrent()">•••</button></div>
+  <div class="now-progress"><span>♪</span><div class="progress-track"><i></i></div><span>♫</span></div>
+  <div class="player-controls"><button onclick="prevSong()" aria-label="Previous">◀◀</button><button id="toggle" class="bigplay" onclick="togglePlay()">▶</button><button onclick="nextSong()" aria-label="Next">▶▶</button></div>
+  <div class="now-tools"><button onclick="toggleShuffle()" id="player-shuffle">⇄ Shuffle</button><button onclick="toggleRepeat()" id="player-repeat">↻ Repeat</button><button onclick="queueCurrent()">＋ Queue</button></div>
 </div>
+<div class="player-extra"><div id="yt-wrap" class="yt-wrap"><div class="empty">Tap play to load the music video.</div></div>
+<section class="section"><div class="section-head"><h2>Lyrics</h2><button onclick="showPage('browse')">EXPLORE</button></div><div class="lyrics"><strong>YouTube captions / lyrics</strong><br>Tap the CC button inside the video to turn on captions when the uploader provides them. Choose Hindi or another available language from YouTube settings. Captions are supplied by YouTube, so availability depends on each video.</div></section>
+<div class="ad-slot">ADVERTISEMENT SLOT<span>Non-intrusive player ad placement</span></div></div>
+</main>
 <div class="bottom"><div class="mini" id="mini"><img id="mini-cover" src="" alt=""><div><b id="mini-title">VYBE Music</b><small id="mini-artist">Select a track</small></div><button onclick="togglePlay()" id="mini-play">▶</button></div><nav class="nav"><button class="active" data-page="home" onclick="showPage('home')"><em>⌂</em>Home</button><button data-page="browse" onclick="showPage('browse')"><em>⌕</em>Explore</button><button onclick="showPage('player-screen')"><em>♫</em>Player</button><button data-page="library" onclick="showPage('library')"><em>▤</em>Library</button><button data-page="queue-page" onclick="showPage('queue-page')"><em>≡</em>Queue</button><button data-page="settings-page" onclick="showPage('settings-page')"><em>⚙</em>Settings</button></nav></div>
 <script>
 const tracks=[
