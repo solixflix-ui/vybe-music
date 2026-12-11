@@ -158,7 +158,7 @@ public class MainActivity extends Activity {
             (int)(48 * getResources().getDisplayMetrics().density),
             Gravity.TOP | Gravity.END);
         castParams.topMargin = (int)(22 * getResources().getDisplayMetrics().density);
-        castParams.rightMargin = (int)(10 * getResources().getDisplayMetrics().density);
+        castParams.rightMargin = (int)(60 * getResources().getDisplayMetrics().density);
         root.addView(castButton, castParams);
         setContentView(root);
         try { CastContext.getSharedInstance(this); CastButtonFactory.setUpMediaRouteButton(this, castButton); }
