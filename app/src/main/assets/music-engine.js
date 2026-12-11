@@ -7,7 +7,7 @@
     lyrics: "https://lrclib.net/api"
   };
   const APP_NAME = "VYBE_Music";
-  const JAMENDO_CLIENT_ID = ""; // Optional: add your Jamendo developer client_id.
+  const JAMENDO_CLIENT_ID = "d7ae221b"; // Jamendo developer client_id.
   const state = { results: [], current: null, audio: null, playlists: JSON.parse(localStorage.getItem("vybe_playlists") || "{}"), favorites: JSON.parse(localStorage.getItem("vybe_favorites") || "[]"), searchTimer: null };
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -38,7 +38,7 @@
   async function searchJamendo(q) {
     if(!JAMENDO_CLIENT_ID) return [];
     const u=new URL("https://api.jamendo.com/v3.0/tracks/");u.searchParams.set("client_id",JAMENDO_CLIENT_ID);u.searchParams.set("format","json");u.searchParams.set("limit","15");u.searchParams.set("search",q);u.searchParams.set("audioformat","mp31");u.searchParams.set("include","licenses");
-    const d=await json(u.toString());return (d.results||[]).filter(t=>t.audio).map(t=>({key:"jamendo:"+t.id,id:String(t.id),provider:"Jamendo",title:t.name,artist:t.artist_name,album:t.album_name||"",cover:t.album_image||t.image||"",duration:Number(t.duration)||0,stream:t.audio,download:!!t.audiodownload,downloadUrl:t.audiodownload||t.audio,sourceUrl:t.shareurl,license:t.license_ccurl||"",raw:t}));
+    const d=await json(u.toString());return (d.results||[]).filter(t=>t.audio).map(t=>({key:"jamendo:"+t.id,id:String(t.id),provider:"Jamendo",title:t.name,artist:t.artist_name,album:t.album_name||"",cover:t.album_image||t.image||"",duration:Number(t.duration)||0,stream:t.audio,download:!!t.audiodownload_allowed&&!!t.audiodownload,downloadUrl:t.audiodownload_allowed&&t.audiodownload?t.audiodownload:"",sourceUrl:t.shareurl,license:t.license_ccurl||"",raw:t}));
   }
   function row(t) {
     const i=state.results.indexOf(t), fav=state.favorites.includes(t.key);
