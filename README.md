@@ -6,7 +6,7 @@ Android music app with a WebView UI and native AndroidX Media3 background playba
 
 - **Audius**: catalogue search, track streaming, album artwork, and provider-enabled downloads.
 - **Internet Archive**: audio search and playback. Downloads are enabled only when Archive metadata identifies a Creative Commons or public-domain license and an MP3 file is available.
-- **Jamendo**: optional catalogue. Add a Jamendo developer client ID to the `JAMENDO_CLIENT_ID` constant near the top of `app/src/main/assets/music-engine.js`. Without a key, the app continues to work with Audius and Internet Archive.
+- **Jamendo**: optional catalogue. Add a Jamendo developer client ID to the `JAMENDO_CLIENT_ID` constant in the bundled music-engine script near the bottom of `app/src/main/assets/index.html`. Without a key, the app continues to work with Audius and Internet Archive.
 - **Lyrics**: LRCLIB lookup (synced lyrics where available, otherwise plain lyrics).
 - **Playlists and favourites**: stored locally on the device using WebView local storage.
 - **Background playback**: AndroidX Media3 `MediaSessionService`, with media notification and system playback controls.
