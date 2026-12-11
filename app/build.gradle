@@ -5,7 +5,7 @@ android {
     compileSdk 35
     defaultConfig {
         applicationId 'com.vybe.music'
-        minSdk 23
+        minSdk 24
         targetSdk 35
         versionCode 7
         versionName '1.3.0'
@@ -16,4 +16,5 @@ dependencies {
     implementation 'androidx.annotation:annotation:1.9.1'
     implementation 'androidx.media3:media3-exoplayer:1.5.1'
     implementation 'androidx.media3:media3-session:1.5.1'
+    implementation 'com.google.android.gms:play-services-cast-framework:23.0.0'
 }
