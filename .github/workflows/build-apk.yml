@@ -30,9 +30,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build VYBE Music v1.3.0
+      - name: Validate JavaScript
+        run: |
+          node --check app/src/main/assets/music-engine.js
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('app/src/main/assets/index.html', 'utf8');
+          const blocks = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+          blocks.forEach((match, i) => fs.writeFileSync('/tmp/vybe-inline-' + i + '.js', match[1]));
+          NODE
+          for file in /tmp/vybe-inline-*.js; do node --check "$file"; done
+      - name: Build VYBE Music v1.4.0
         run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: VYBE-Music-v1.3.0
+          name: VYBE-Music-v1.4.0
           path: app/build/outputs/apk/debug/app-debug.apk
