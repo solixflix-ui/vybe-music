@@ -77,7 +77,7 @@
     const t=state.results[i]; if(!t)return; setNow(t);
     try {
       if(window.VYBECast && VYBECast.isConnected && VYBECast.isConnected()) {
-        const mime=/\\.flac/i.test(t.stream)?"audio/flac":/\\.(ogg|opus)/i.test(t.stream)?"audio/ogg":/\\.m4a/i.test(t.stream)?"audio/mp4":"audio/mpeg";
+        const mime=/\.flac/i.test(t.stream)?"audio/flac":/\.(ogg|opus)/i.test(t.stream)?"audio/ogg":/\.m4a/i.test(t.stream)?"audio/mp4":"audio/mpeg";
         VYBECast.play(t.stream,t.title,t.artist,t.cover,mime);
       } else if(window.VYBEAudio && VYBEAudio.play) VYBEAudio.play(t.stream,t.title,t.artist,t.cover);
       else {
