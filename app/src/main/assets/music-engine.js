@@ -38,7 +38,7 @@
   async function searchJamendo(q) {
     if(!JAMENDO_CLIENT_ID) return [];
     const u=new URL("https://api.jamendo.com/v3.0/tracks/");u.searchParams.set("client_id",JAMENDO_CLIENT_ID);u.searchParams.set("format","json");u.searchParams.set("limit","15");u.searchParams.set("search",q);u.searchParams.set("audioformat","mp31");u.searchParams.set("include","licenses");
-    const d=await json(u.toString());return (d.results||[]).filter(t=>t.audio).map(t=>({key:"jamendo:"+t.id,id:String(t.id),provider:"Jamendo",title:t.name,artist:t.artist_name,album:t.album_name||"",cover:t.album_image||t.image||"",duration:Number(t.duration)||0,stream:t.audio,download:!!t.audiodownload,sourceUrl:t.shareurl,license:t.license_ccurl||"",raw:t}));
+    const d=await json(u.toString());return (d.results||[]).filter(t=>t.audio).map(t=>({key:"jamendo:"+t.id,id:String(t.id),provider:"Jamendo",title:t.name,artist:t.artist_name,album:t.album_name||"",cover:t.album_image||t.image||"",duration:Number(t.duration)||0,stream:t.audio,download:!!t.audiodownload,downloadUrl:t.audiodownload||t.audio,sourceUrl:t.shareurl,license:t.license_ccurl||"",raw:t}));
   }
   function row(t) {
     const i=state.results.indexOf(t), fav=state.favorites.includes(t.key);
@@ -104,8 +104,8 @@
   function favorite(i){const t=state.results[i];if(!t)return;state.favorites=state.favorites.includes(t.key)?state.favorites.filter(x=>x!==t.key):[...state.favorites,t.key];save();showResults(state.results);}
   function download() {
     const t=state.current;if(!t||!t.download){alert("This provider does not mark this track as downloadable.");return;}
-    if(window.VYBEAudio&&VYBEAudio.download){VYBEAudio.download(t.stream,t.title);return;}
-    const a=document.createElement("a");a.href=t.stream;a.download=(t.title||"VYBE-track")+".mp3";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+    if(window.VYBEAudio&&VYBEAudio.download){VYBEAudio.download(t.downloadUrl||t.stream,t.title);return;}
+    const a=document.createElement("a");a.href=t.downloadUrl||t.stream;a.download=(t.title||"VYBE-track")+".mp3";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
   }
   function createPlaylist(){
     const name=prompt("Playlist name?");if(!name||!name.trim())return;
