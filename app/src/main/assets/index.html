@@ -94,21 +94,24 @@ render();setTimeout(()=>document.getElementById('intro').classList.add('out'),33
     const i=state.results.indexOf(t), fav=state.favorites.includes(t.key);
     return '<div class="song remote-song"><img class="art" loading="lazy" src="'+esc(t.cover)+'" alt=""><div class="song-info"><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+' · '+esc(t.provider)+'</small></div><button class="play" onclick="VYBEEngine.play('+i+')" aria-label="Play">▶</button><button class="play" onclick="VYBEEngine.favorite('+i+')" aria-label="Favorite">'+(fav?"♥":"♡")+'</button></div>';
   }
-  function showResults(items) {
+  function showResults(items, localItems=[]) {
     state.results=items;
     const target=$("remote-results"); if(!target)return;
-    target.innerHTML=items.length?items.map(row).join(""):'<div class="empty">No tracks found. Try another search.</div>';
+    const localHtml=localItems.map(x=>'<div class="song"><img class="art" loading="lazy" src="'+esc(x.t.cover)+'" alt=""><div class="song-info"><b>'+esc(x.t.title)+'</b><small>'+esc(x.t.artist)+' · Recommended</small></div><button class="play" onclick="playSong('+x.i+')" aria-label="Play">▶</button></div>').join("");
+    const remoteHtml=items.map(row).join("");
+    target.innerHTML=(localHtml||remoteHtml)?localHtml+remoteHtml:'<div class="empty">No matching tracks found. Try another song or artist.</div>';
   }
   async function search(q) {
     q=String(q||"").trim(); if(!q)return;
-    const target=$("remote-results"); if(target)target.innerHTML='<div class="empty">Searching Audius, Internet Archive'+(JAMENDO_CLIENT_ID?' and Jamendo':'')+'…</div>';
+    const target=$("remote-results");
+    const localItems=tracks.map((t,i)=>({t,i})).filter(x=>(x.t.title+" "+x.t.artist+" "+x.t.mood).toLowerCase().includes(q.toLowerCase()));
+    if(target)target.innerHTML='<div class="empty">Searching recommended songs and online music…</div>';
     const jobs=await Promise.allSettled([searchAudius(q),searchArchive(q),searchJamendo(q)]);
     const results=jobs.flatMap(x=>x.status==="fulfilled"?x.value:[]);
     const unique=[...new Map(results.map(t=>[t.key,t])).values()];
-    showResults(unique);
+    showResults(unique,localItems);
     const errors=jobs.filter(x=>x.status==="rejected").length;
-    if(!unique.length&&target)target.innerHTML='<div class="empty">No playable tracks found. Check your connection or try a different search.</div>';
-    if(errors&&target&&unique.length) target.insertAdjacentHTML("beforeend",'<div class="empty">'+errors+' provider(s) could not be reached.</div>');
+    if(errors&&target) target.insertAdjacentHTML("beforeend",'<div class="empty">'+errors+' online provider(s) could not be reached. Recommended songs are still shown when they match.</div>');
   }
   function setNow(t) {
     state.current=t;
@@ -184,7 +187,7 @@ render();setTimeout(()=>document.getElementById('intro').classList.add('out'),33
   }
   window.VYBEEngine={search,play,toggle,favorite,download,createPlaylist,addToPlaylist,playSaved,renderPlaylists};
   const oldToggle=window.togglePlay;window.togglePlay=function(){if(state.current){toggle();return;}if(oldToggle)oldToggle();};
-  window.filterSongs=function(q){if(q&&q.trim())search(q);else showPage("browse");};
+  window.filterSongs=function(q){showPage("browse");if(q&&q.trim())search(q);else {const target=$("remote-results");if(target)target.innerHTML='<div class="empty">Search to discover recommended and online music.</div>';}};
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script></body></html>
