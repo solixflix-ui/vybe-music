@@ -44,21 +44,25 @@
     const i=state.results.indexOf(t), fav=state.favorites.includes(t.key);
     return '<div class="song remote-song"><img class="art" loading="lazy" src="'+esc(t.cover)+'" alt=""><div class="song-info"><b>'+esc(t.title)+'</b><small>'+esc(t.artist)+' · '+esc(t.provider)+'</small></div><button class="play" onclick="VYBEEngine.play('+i+')" aria-label="Play">▶</button><button class="play" onclick="VYBEEngine.favorite('+i+')" aria-label="Favorite">'+(fav?"♥":"♡")+'</button></div>';
   }
-  function showResults(items) {
+  function showResults(items, localItems=[]) {
     state.results=items;
     const target=$("remote-results"); if(!target)return;
-    target.innerHTML=items.length?items.map(row).join(""):'<div class="empty">No tracks found. Try another search.</div>';
+    const localHtml=localItems.map(x=>'<div class="song"><img class="art" loading="lazy" src="'+esc(x.t.cover)+'" alt=""><div class="song-info"><b>'+esc(x.t.title)+'</b><small>'+esc(x.t.artist)+' · Recommended</small></div><button class="play" onclick="playSong('+x.i+')" aria-label="Play">▶</button></div>').join("");
+    const remoteHtml=items.map(row).join("");
+    target.innerHTML=localHtml+remoteHtml||'<div class="empty">No matching tracks found. Try another song or artist.</div>';
   }
   async function search(q) {
     q=String(q||"").trim(); if(!q)return;
-    const target=$("remote-results"); if(target)target.innerHTML='<div class="empty">Searching Audius, Internet Archive'+(JAMENDO_CLIENT_ID?' and Jamendo':'')+'…</div>';
+    showPage("browse");
+    const allSongs=$("all-songs"); if(allSongs)allSongs.style.display="none";
+    const localItems=tracks.map((t,i)=>({t,i})).filter(x=>(x.t.title+" "+x.t.artist+" "+x.t.mood).toLowerCase().includes(q.toLowerCase()));
+    const target=$("remote-results"); if(target)target.innerHTML='<div class="empty">Searching recommended songs and online music…</div>';
     const jobs=await Promise.allSettled([searchAudius(q),searchArchive(q),searchJamendo(q)]);
     const results=jobs.flatMap(x=>x.status==="fulfilled"?x.value:[]);
     const unique=[...new Map(results.map(t=>[t.key,t])).values()];
-    showResults(unique);
+    showResults(unique,localItems);
     const errors=jobs.filter(x=>x.status==="rejected").length;
-    if(!unique.length&&target)target.innerHTML='<div class="empty">No playable tracks found. Check your connection or try a different search.</div>';
-    if(errors&&target&&unique.length) target.insertAdjacentHTML("beforeend",'<div class="empty">'+errors+' provider(s) could not be reached.</div>');
+    if(errors&&target)target.insertAdjacentHTML("beforeend",'<div class="empty">'+errors+' online provider(s) could not be reached. Recommended songs are still shown when they match.</div>');
   }
   function setNow(t) {
     state.current=t;
@@ -123,8 +127,9 @@
   function playSaved(name,key){const t=(state.playlists[name]||[]).find(x=>x.key===key);if(!t)return;state.results=[t];play(0);}
   function init(){
     const searchInput=$("search"), browseInput=document.querySelector("#browse .search input");
-    if(searchInput)searchInput.oninput=()=>{clearTimeout(state.searchTimer);state.searchTimer=setTimeout(()=>search(searchInput.value),450);};
-    if(browseInput)browseInput.oninput=()=>{clearTimeout(state.searchTimer);state.searchTimer=setTimeout(()=>search(browseInput.value),450);};
+    const handleSearch=(input)=>{clearTimeout(state.searchTimer);const q=input.value.trim();if(q){search(input.value);}else{showPage("browse");const all=$("all-songs");if(all)all.style.display="flex";const target=$("remote-results");if(target)target.innerHTML='<div class="empty">All recommended songs are listed above. Search to discover more music.</div>';}};
+    if(searchInput)searchInput.oninput=()=>handleSearch(searchInput);
+    if(browseInput)browseInput.oninput=()=>handleSearch(browseInput);
     const player=$("player-screen");
     if(player&&!$("vybe-audio-tools"))player.insertAdjacentHTML("beforeend",'<section class="section" id="vybe-audio-tools"><div class="section-head"><h2>Track tools</h2></div><div style="display:flex;gap:9px;flex-wrap:wrap"><button class="primary" onclick="VYBEEngine.addToPlaylist()">＋ Add to playlist</button><button class="primary" id="vybe-download" onclick="VYBEEngine.download()">↓ Download</button></div><div class="section-head" style="margin-top:22px"><h2>Lyrics</h2></div><div class="lyrics" id="remote-lyrics">Play a track to find lyrics.</div></section>');
     const library=$("library");if(library&&!$("vybe-playlists"))library.insertAdjacentHTML("beforeend",'<section class="section"><div class="section-head"><h2>Your playlists</h2></div><div id="vybe-playlists"></div></section>');
