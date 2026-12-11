@@ -47,4 +47,4 @@ function nextSong(){playSong((current+1)%tracks.length)}function prevSong(){play
 function filterSongs(q){const s=q.toLowerCase();const filtered=tracks.map((t,i)=>({t,i})).filter(x=>(x.t.title+' '+x.t.artist+' '+x.t.mood).toLowerCase().includes(s));document.getElementById('all-songs').innerHTML=filtered.length?filtered.map(x=>songRow(x.t,x.i)).join(''):'<div class="empty">No matching tracks found.</div>';showPage('browse')}
 function moodFilter(m){document.getElementById('all-songs').innerHTML=tracks.map((t,i)=>({t,i})).filter(x=>x.t.mood===m).map(x=>songRow(x.t,x.i)).join('');showPage('browse')}
 render();setTimeout(()=>document.getElementById('intro').classList.add('out'),3300);
-</script></body></html>
+</script><script src="music-engine.js"></script></body></html>
