@@ -11,7 +11,7 @@ import android.view.ViewGroup;
 import androidx.mediarouter.app.MediaRouteButton;
 import com.google.android.gms.cast.MediaInfo;
 import com.google.android.gms.cast.MediaMetadata;
-import com.google.android.gms.cast.WebImage;
+import com.google.android.gms.common.images.WebImage;
 import com.google.android.gms.cast.framework.CastContext;
 import com.google.android.gms.cast.framework.CastSession;
 import com.google.android.gms.cast.framework.CastButtonFactory;
