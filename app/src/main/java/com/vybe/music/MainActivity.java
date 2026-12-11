@@ -1,6 +1,6 @@
 package com.vybe.music;
 
-import android.app.Activity;
+import androidx.appcompat.app.AppCompatActivity;
 import android.app.DownloadManager;
 import android.os.Environment;
 import android.os.Build;
@@ -29,7 +29,7 @@ import android.net.Uri;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 
-public class MainActivity extends Activity {
+public class MainActivity extends AppCompatActivity {
     public class SpotifyBridge {
         @JavascriptInterface public boolean isInstalled() {
             try { getPackageManager().getPackageInfo("com.spotify.music", 0); return true; }
