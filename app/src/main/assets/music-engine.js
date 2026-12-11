@@ -15,7 +15,7 @@
   const json = async (url) => { const r = await fetch(url, { headers: { "X-User-Agent": "VYBE Music/1.3 (https://github.com/solixflix-ui/vybe-music)" } }); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); };
   function art(t) { return t.artwork && (t.artwork["480x480"] || t.artwork["1000x1000"] || t.artwork["150x150"]) || t.cover || "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=480"; }
   function normalAudius(t) {
-    return { key:"audius:"+t.id, id:String(t.id), provider:"Audius", title:t.title, artist:(t.user && t.user.name)||"Audius artist", album:(t.album && t.album.name)||"", cover:art(t), duration:Number(t.duration)||0, stream:API.audius+"/tracks/"+encodeURIComponent(t.id)+"/stream?app_name="+APP_NAME, download:!!t.downloadable, sourceUrl:t.permalink ? "https://audius.co"+t.permalink : "https://audius.co", raw:t };
+    return { key:"audius:"+t.id, id:String(t.id), provider:"Audius", title:t.title, artist:(t.user && t.user.name)||"Audius artist", album:(t.album && t.album.name)||"", cover:art(t), duration:Number(t.duration)||0, stream:API.audius+"/tracks/"+encodeURIComponent(t.id)+"/stream?app_name="+APP_NAME, download:!!t.downloadable, downloadUrl:API.audius+"/tracks/"+encodeURIComponent(t.id)+"/download?app_name="+APP_NAME, sourceUrl:t.permalink ? "https://audius.co"+t.permalink : "https://audius.co", raw:t };
   }
   function normalArchive(item, meta) {
     const files=(meta.files||[]).filter(f=>/\.(mp3|m4a|ogg|flac|wav)$/i.test(f.name||"") && !f.name.includes("__ia_thumb"));
@@ -23,7 +23,7 @@
     const lic=String(meta.metadata && (meta.metadata.licenseurl||meta.metadata.license||meta.metadata.rights)||"").toLowerCase();
     const permitted=/(creativecommons\.org\/(licenses|publicdomain)|public domain|cc0|cc-by|cc-by-sa)/i.test(lic);
     const file=files.find(f=>/\.mp3$/i.test(f.name))||files[0];
-    return {key:"archive:"+item.identifier, id:item.identifier, provider:"Internet Archive", title:item.title||item.identifier, artist:Array.isArray(item.creator)?item.creator.join(", "):(item.creator||"Unknown artist"), album:item.collection||"Archive audio", cover:"https://archive.org/services/img/"+encodeURIComponent(item.identifier), duration:0, stream:API.archive+"/download/"+encodeURIComponent(item.identifier)+"/"+encodeURIComponent(file.name), download:permitted, sourceUrl:"https://archive.org/details/"+encodeURIComponent(item.identifier), license:lic, raw:item};
+    return {key:"archive:"+item.identifier, id:item.identifier, provider:"Internet Archive", title:item.title||item.identifier, artist:Array.isArray(item.creator)?item.creator.join(", "):(item.creator||"Unknown artist"), album:item.collection||"Archive audio", cover:"https://archive.org/services/img/"+encodeURIComponent(item.identifier), duration:0, stream:API.archive+"/download/"+encodeURIComponent(item.identifier)+"/"+encodeURIComponent(file.name), download:permitted && /\.mp3$/i.test(file.name), downloadUrl:API.archive+"/download/"+encodeURIComponent(item.identifier)+"/"+encodeURIComponent(file.name), sourceUrl:"https://archive.org/details/"+encodeURIComponent(item.identifier), license:lic, raw:item};
   }
   async function searchAudius(q) {
     const u=new URL(API.audius+"/tracks/search"); u.searchParams.set("query",q);u.searchParams.set("limit","20");u.searchParams.set("app_name",APP_NAME);
